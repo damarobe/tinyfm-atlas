@@ -31,16 +31,3 @@ git push -u origin main
 - Quantitative comparisons in views 19–32 measure metadata retrieval. They do not measure TFM performance. View 60 collects the study-specific numbers and the qualitative survey matrix. Read the Methods page before reusing data.
 - The package omits the original TeX and BibTeX files. The public data contains extracted manuscript passages, tables, publication metadata and selected abstract excerpts. Review distribution rights for that material before publishing. The bundled D3 license is in site/NOTICE.txt.
 
-## Maintenance and tests
-
-The checked-in site is ready to deploy. To regenerate from the two original files, run the following in a Python 3.12 environment. The parser targets this manuscript's citation syntax and Scopus-style single-line BibTeX fields. Review the classification patterns and the survey-specific table indices if the sources change.
-
-```sh
-python -m pip install -r requirements.txt
-python build.py "cas-sc-template (1).tex" "cas-refs (4).bib"
-node test.cjs
-```
-
-The Node test checks citation integrity, reciprocal links, score bounds, concept references, study visual generation and finite SVG geometry across four corpus selections. To run the separate Chromium test use the Playwright commands in .github/workflows/pages.yml. Update expected counts and table mappings deliberately for a new survey edition.
-
-The corpus data lives in site/data.js. The application and routing live in site/app.js. The SVG renderers live in site/plots.js. No build service, server API or tracking scripts are required for reading the site.
